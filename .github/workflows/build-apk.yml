@@ -19,13 +19,16 @@ jobs:
           java-version: '17'
           distribution: 'temurin'
 
+      - name: Configurar Android SDK
+        uses: android-actions/setup-android@v3
+
       - name: Configurar Gradle 8.5
         uses: gradle/gradle-build-action@v3
         with:
           gradle-version: '8.5'
 
       - name: Compilar APK
-        run: gradle assembleDebug --no-daemon
+        run: gradle assembleDebug --no-daemon --stacktrace
 
       - name: Subir APK
         uses: actions/upload-artifact@v4
